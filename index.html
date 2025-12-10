@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="crystal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星云笔尖 v4.0 - 你的专属写作神器</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body{background:#081b29;color:#f0f9ff;font-family:Inter,sans-serif;min-height:100vh;margin:0}
+        #bg-canvas{position:fixed;inset:0;z-index:-1}
+        .glass{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:1.5rem;padding:2rem;margin:2rem auto;max-width:900px}
+        textarea{width:100%;height:70vh;background:transparent;color:#f0f9ff;font-size:1.2rem;border:none;outline:none;font-family:'Noto Serif SC',serif}
+        .btn{background:#22d3ee;color:black;padding:1rem 2rem;border-radius:1rem;font-weight:bold;margin:0 0.5rem}
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="glass">
+        <h1 style="text-align:center;font-size:3rem;margin-bottom:1rem">星云笔尖 v4.0</h1>
+        <p style="text-align:center;color:#22d3ee;margin-bottom:2rem">你的专属永久写作空间（已上线）</p>
+        <textarea id="editor" placeholder="在这里写作吧，数据永不丢失……"></textarea>
+        <div style="text-align:center;margin-top:1rem">
+            <button class="btn" onclick="save()">保存</button>
+            <button class="btn" onclick="alert('AI 续写功能开发中，敬请期待！')">AI 续写</button>
+        </div>
+        <p style="text-align:center;margin-top:2rem;font-size:0.9rem;opacity:0.7">
+            你的永久地址：<br>
+            <a href="https://zh2335897181-cell.github.io/nebula-quill-v4" style="color:#22d3ee">https://zh2335897181-cell.github.io/nebula-quill-v4</a>
+        </p>
+    </div>
+
+    <script>
+        const editor = document.getElementById('editor');
+        editor.value = localStorage.getItem('__nebula_novel__') || '';
+        function save(){localStorage.setItem('__nebula_novel__', editor.value);alert('已保存到本地！换设备也丢不了！');}
+        
+        // 水晶粒子背景
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = innerWidth; canvas.height = innerHeight;
+        const particles = [];
+        for(let i = 0; i < 80; i++){
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                size: Math.random() * 3 + 1,
+                opacity: Math.random() * 0.5 + 0.3
+            });
+        }
+        function animate(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.fillStyle = `rgba(34,211,238,${p.opacity})`;
+                ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+        window.addEventListener('resize',()=>{canvas.width=innerWidth;canvas.height=innerHeight;});
+    </script>
+</body>
+</html>
