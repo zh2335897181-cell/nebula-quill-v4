@@ -1,0 +1,14 @@
+{
+  "name": "星云笔尖 v4.0",
+  "short_name": "星云笔尖",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#081b29",
+  "theme_color": "#22d3ee",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✒️</text></svg>",
+      "sizes": "any"
+    }
+  ]
+}
